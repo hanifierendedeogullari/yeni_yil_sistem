@@ -733,6 +733,6 @@ html_code = f"""
 </body>
 </html>
 """
-
-components.html(html_code, height=840, scrolling=True)
-st.audio("radio.mp3", format="audio/mp3")
+if os.path.exists("radio.mp3"):
+    with open("radio.mp3", "rb") as audio_file:
+        st.audio(audio_file.read(), format="audio/mpeg")
