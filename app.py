@@ -736,3 +736,5 @@ html_code = f"""
 if os.path.exists("radio.mp3"):
     with open("radio.mp3", "rb") as audio_file:
         st.audio(audio_file.read(), format="audio/mpeg")
+
+components.html(html_code, height=840, scrolling=True)
