@@ -685,10 +685,10 @@ html_code = f"""
   }}
   renderBucket();
 
-  // Daktilo efekti + YouTube Müzik Başlatma
+// Daktilo efekti + Müzik Başlatma
   function startLetter() {{
     const wrap = document.getElementById('playerWrap');
-    wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${{DATA.youtubeVideoId}}?autoplay=1&loop=1&playlist=${{DATA.youtubeVideoId}}&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+    if (wrap) wrap.innerHTML = '';
     const box = document.getElementById('letterBox');
     box.innerHTML = '';
     if (typingTimer) clearInterval(typingTimer);
@@ -700,6 +700,7 @@ html_code = f"""
         const cur = document.createElement('span');
         cur.className = 'cursor';
         box.appendChild(cur);
+        box.scrollTop = box.scrollHeight;
         i++;
       }} else {{
         clearInterval(typingTimer);
@@ -710,9 +711,9 @@ html_code = f"""
 
   function stopLetter() {{
     if (typingTimer) clearInterval(typingTimer);
-    document.getElementById('playerWrap').innerHTML = '';
+    const wrap = document.getElementById('playerWrap');
+    if (wrap) wrap.innerHTML = '';
   }}
-
   function goTo(screen) {{
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active', 'fade-in'));
     const target = document.getElementById('screen-' + screen);
@@ -734,3 +735,4 @@ html_code = f"""
 """
 
 components.html(html_code, height=840, scrolling=True)
+st.audio("radio.mp3", format="audio/mp3")
