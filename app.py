@@ -28,15 +28,15 @@ INTRO_TEXT = (
 # WRAPPED SAYFASI VERİLERİ
 WRAPPED_DATA = {
     "together_label": "BEEN TOGETHER FOR",
-    "together_value": "14 Ay",  # Örn: "46 months" yerine kendi sürenizi yazın
+    "together_value": "20 Ay,12 gün",  # Örn: "46 months" yerine kendi sürenizi yazın
     "memory_label": "BEST CORE MEMORY TOGETHER",
-    "memory_value": "Birlikte İlk Gezimiz",
-    "phrase_label": "WORD / PHRASE OF THE YEAR",
-    "phrase_value": "\"Beni seviyor musun?\"",
+    "memory_value": "zincirleri kırıp bara gittiğimiz gün",
+    "phrase_label": "SOMETHING I KNOW I'M GONNA WANNA SAY ALL THE TIME NOW",
+    "phrase_value": "\"İyi ki hayatımdasın.\"",
     "show_label": "OUR COMFORT SHOW",
-    "show_value": "Suits",
+    "show_value": "Big5",
     "soundtracks": [
-        {"title": "Radio", "artist": "Lana Del Rey", "color": "#8b1e24"},
+        {"title": "Loser", "artist": "Tame İmpala", "color": "#8b1e24"},
         {"title": "Blond", "artist": "Frank Ocean", "color": "#2b2b2b"},
         {"title": "Starboy", "artist": "The Weeknd", "color": "#1a3c6e"},
     ],
@@ -72,12 +72,12 @@ BUCKET_LIST = [
     "Plansız bir hafta sonu kaçamağı yapmak",
     "Sıfırdan birlikte akşam yemeği hazırlamak",
     "İlk buluşmamızı yeniden canlandırmak",
-    "Birbirimize ikinci el / vintage kombin seçmek",
-    "Birlikte kamp ve doğa yürüyüşü yapmak",
-    "Yeni bir ülkeye seyahat etmek",
-    "Birlikte canlı konsere gitmek",
+    "Birbirimize  vintage kombin seçmek",
+    "Birlikte denize gidip bira çerez yapmak",
+    "Boyama çizme dinleme atölyeleri düzenlemek",
+    "Birlikte pinahni şebnem ferah ve moti konserine gitmek",
     "Gece geç saatte araba yolculuğuna çıkmak",
-    "Şık bir restoranda baş başa yemek yemek",
+    "Şık bir şekilde sushicide baş başa yemek yemek",
 ]
 
 # SON SAYFA: İNGİLİZCE BAŞLIK + LANA DEL REY - RADIO + TÜRKÇE MEKTUP
