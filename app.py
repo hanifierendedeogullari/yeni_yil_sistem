@@ -94,7 +94,7 @@ Sevgiyle, Eren"""
 
 
 # ==========================================
-# 2. YARDIMCI FONKSİYON (GÖRSELLERİ YÜKLEME)
+# 2. YARDIMCI FONKSİYONLAR (GÖRSEL & SES)
 # ==========================================
 def img_to_data_uri(path: str) -> str:
     if os.path.exists(path):
@@ -104,7 +104,6 @@ def img_to_data_uri(path: str) -> str:
         with open(path, "rb") as f:
             b64 = base64.b64encode(f.read()).decode("utf-8")
         return f"data:image/{ext};base64,{b64}"
-    # Fotoğraf henüz eklenmediyse şık bir yer tutucu (placeholder) SVG döner
     name = os.path.basename(path)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450">
         <rect width="100%" height="100%" fill="#3e0b10"/>
@@ -114,10 +113,19 @@ def img_to_data_uri(path: str) -> str:
     return "data:image/svg+xml;base64," + base64.b64encode(svg.encode("utf-8")).decode("utf-8")
 
 
+def audio_to_data_uri(path: str) -> str:
+    if os.path.exists(path):
+        with open(path, "rb") as f:
+            b64 = base64.b64encode(f.read()).decode("utf-8")
+        return f"data:audio/mpeg;base64,{b64}"
+    return ""
+
+
 highlights_payload = [
     {"src": img_to_data_uri(item["file"]), "caption": item["caption"]}
     for item in HIGHLIGHTS
 ]
+audio_data_uri = audio_to_data_uri("radio.mp3")
 
 config_json = json.dumps(
     {
@@ -129,6 +137,7 @@ config_json = json.dumps(
         "letterHeading": LETTER_HEADING,
         "letterSubtitle": LETTER_SUBTITLE,
         "youtubeVideoId": YOUTUBE_VIDEO_ID,
+        "audioSrc": audio_data_uri,
         "letterText": LETTER_TEXT,
     },
     ensure_ascii=False,
@@ -181,7 +190,6 @@ html_code = f"""
     padding: 20px 12px 40px;
   }}
 
-  /* Arka plan bokeh ışıkları */
   .bokeh {{
     position: fixed;
     border-radius: 50%;
@@ -194,7 +202,6 @@ html_code = f"""
     to {{ transform: translateY(-25px) scale(1.1); }}
   }}
 
-  /* Üst yazıcı / bilet slotu */
   .slot-bar {{
     width: min(360px, 90vw);
     height: 14px;
@@ -206,7 +213,6 @@ html_code = f"""
     transition: opacity 0.4s ease;
   }}
 
-  /* Tırtıklı bilet kartı */
   .ticket {{
     width: min(370px, 94vw);
     background: var(--cream);
@@ -228,9 +234,7 @@ html_code = f"""
     to {{ opacity: 1; transform: translateY(0) scaleY(1); }}
   }}
 
-  .fade-in {{
-    animation: fadeIn 0.45s ease forwards;
-  }}
+  .fade-in {{ animation: fadeIn 0.45s ease forwards; }}
   @keyframes fadeIn {{
     from {{ opacity: 0; transform: translateY(10px); }}
     to {{ opacity: 1; transform: translateY(0); }}
@@ -255,7 +259,6 @@ html_code = f"""
     opacity: 0.85;
   }}
 
-  /* Giriş Ekranı */
   .big-cover {{
     font-family: 'Lobster Two', cursive;
     font-style: italic;
@@ -274,7 +277,6 @@ html_code = f"""
     margin: 14px 4px 18px;
   }}
 
-  /* GIFTS 2027 Menüsü */
   .gifts-heading {{
     font-family: 'Fredoka', sans-serif;
     font-size: 2.9rem;
@@ -320,7 +322,6 @@ html_code = f"""
     margin-top: -10px;
   }}
 
-  /* Wrapped Kartları */
   .stats-grid {{
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -381,7 +382,6 @@ html_code = f"""
   }}
   .album-artist {{ font-size: 0.55rem; opacity: 0.9; }}
 
-  /* Highlights Karuseli */
   .carousel-wrap {{
     position: relative;
     background: var(--maroon);
@@ -436,7 +436,6 @@ html_code = f"""
   }}
   .dot.active {{ background: var(--maroon); }}
 
-  /* Bucket List */
   .bucket-list {{
     display: flex;
     flex-direction: column;
@@ -480,7 +479,6 @@ html_code = f"""
   .b-btn.check {{ background: var(--cream); color: var(--maroon); }}
   .b-btn.clear {{ background: rgba(252,234,210,0.22); color: var(--cream); }}
 
-  /* Mektup & Müzik Sayfası */
   .player-card {{
     background: var(--maroon);
     border-radius: 10px;
@@ -489,12 +487,6 @@ html_code = f"""
     display: flex;
     align-items: center;
     gap: 8px;
-  }}
-  .player-card iframe {{
-    width: 100%;
-    height: 118px;
-    border-radius: 6px;
-    background: #1a0406;
   }}
   .letter-box {{
     font-size: 0.72rem;
@@ -514,7 +506,6 @@ html_code = f"""
   }}
   @keyframes blink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0; }} }}
 
-  /* Alt Yıldız Düğmesi (Ana Menüye Dönüş) */
   .star-btn {{
     margin-top: 18px;
     width: 44px;
@@ -542,7 +533,6 @@ html_code = f"""
   <div class="slot-bar" id="slotBar"></div>
 
   <div class="ticket" id="ticketCard">
-    <!-- 1. KAPAK (HAPPY NEW YEAR) -->
     <div class="screen active" id="screen-cover">
       <div class="big-cover">
         <span class="sparkle">✦</span>
@@ -551,13 +541,11 @@ html_code = f"""
       <div class="subtitle">açmak için aşağıdaki yıldıza dokun</div>
     </div>
 
-    <!-- 2. GİRİŞ NOTU -->
     <div class="screen" id="screen-intro">
       <div class="script-title" id="introTitle"></div>
       <div class="intro-body" id="introBody"></div>
     </div>
 
-    <!-- 3. GIFTS 2027 MENÜSÜ -->
     <div class="screen" id="screen-gifts">
       <div class="gifts-heading">GIFTS</div>
       <div class="gifts-sub">nothing new, still you</div>
@@ -569,7 +557,6 @@ html_code = f"""
       </div>
     </div>
 
-    <!-- 4. WRAPPED -->
     <div class="screen" id="screen-wrapped">
       <div class="script-title">Wrapped</div>
       <div class="subtitle">— A little Recap and Stats of Last Year —</div>
@@ -580,7 +567,6 @@ html_code = f"""
       </div>
     </div>
 
-    <!-- 5. HIGHLIGHTS -->
     <div class="screen" id="screen-highlights">
       <div class="script-title">Highlights</div>
       <div class="subtitle">— my favorite photos from 2026 —</div>
@@ -593,14 +579,12 @@ html_code = f"""
       <div class="dots" id="slideDots"></div>
     </div>
 
-    <!-- 6. BUCKET LIST -->
     <div class="screen" id="screen-bucket">
       <div class="script-title">Bucket list</div>
       <div class="subtitle">— Our shared goals this New Year —</div>
       <div class="bucket-list" id="bucketContainer"></div>
     </div>
 
-    <!-- 7. MEKTUP + LANA DEL REY (RADIO) -->
     <div class="screen" id="screen-letter">
       <div class="script-title" style="font-size:1.85rem;" id="letterHeading"></div>
       <div class="subtitle" id="letterSubtitle"></div>
@@ -617,13 +601,11 @@ html_code = f"""
   let slideIndex = 0;
   let typingTimer = null;
 
-  // Başlangıç verilerini doldur
   document.getElementById('introTitle').innerHTML = DATA.introTitle.replace(/\\n/g, '<br/>');
   document.getElementById('introBody').textContent = DATA.introText;
   document.getElementById('letterHeading').textContent = DATA.letterHeading;
   document.getElementById('letterSubtitle').textContent = DATA.letterSubtitle;
 
-  // Wrapped verilerini oluştur
   const w = DATA.wrapped;
   document.getElementById('statsGrid').innerHTML = `
     <div class="stat-card"><div class="stat-head">${{w.together_label}}</div><div class="stat-val">${{w.together_value}}</div></div>
@@ -638,7 +620,6 @@ html_code = f"""
     </div>
   `).join('');
 
-  // Highlights
   function renderSlide() {{
     const item = DATA.highlights[slideIndex];
     const img = document.getElementById('slideImg');
@@ -659,7 +640,6 @@ html_code = f"""
   function setSlide(i) {{ slideIndex = i; renderSlide(); }}
   renderSlide();
 
-  // Bucket List (localStorage ile işaretlenenler kaydedilir)
   const STORAGE_KEY = 'newyear_bucket_done_v1';
   let doneMap = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{{}}');
 
@@ -685,10 +665,24 @@ html_code = f"""
   }}
   renderBucket();
 
-// Daktilo efekti + Müzik Başlatma
   function startLetter() {{
     const wrap = document.getElementById('playerWrap');
-    if (wrap) wrap.innerHTML = '';
+    if (wrap) {{
+      if (DATA.audioSrc) {{
+        wrap.innerHTML = `
+          <audio id="letterAudio" controls playsinline preload="auto" style="width:100%;height:42px;border-radius:6px;">
+            <source src="${{DATA.audioSrc}}" type="audio/mpeg">
+          </audio>
+        `;
+        const audio = document.getElementById('letterAudio');
+        if (audio) {{
+          audio.currentTime = 0;
+          audio.play().catch(() => {{}});
+        }}
+      }} else {{
+        wrap.innerHTML = '';
+      }}
+    }}
     const box = document.getElementById('letterBox');
     box.innerHTML = '';
     if (typingTimer) clearInterval(typingTimer);
@@ -711,9 +705,15 @@ html_code = f"""
 
   function stopLetter() {{
     if (typingTimer) clearInterval(typingTimer);
+    const audio = document.getElementById('letterAudio');
+    if (audio) {{
+      audio.pause();
+      audio.currentTime = 0;
+    }}
     const wrap = document.getElementById('playerWrap');
     if (wrap) wrap.innerHTML = '';
   }}
+
   function goTo(screen) {{
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active', 'fade-in'));
     const target = document.getElementById('screen-' + screen);
@@ -733,8 +733,5 @@ html_code = f"""
 </body>
 </html>
 """
-if os.path.exists("radio.mp3"):
-    with open("radio.mp3", "rb") as audio_file:
-        st.audio(audio_file.read(), format="audio/mpeg")
 
 components.html(html_code, height=840, scrolling=True)
